@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Day for Isha 🎂</title>
+<style>
+:root{--pink:#ff6fae;--deep:#8b4bd6;--cream:#fff8fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#49264f;background:linear-gradient(135deg,#fff0f6,#f4eaff 55%,#fff8df);min-height:100vh;overflow-x:hidden}
+main{max-width:850px;margin:auto;padding:28px 18px 60px;text-align:center}
+.card{background:#ffffffd9;border:1px solid #fff;border-radius:28px;padding:30px 22px;margin:18px auto;box-shadow:0 16px 45px #a75c9b20;backdrop-filter:blur(8px)}
+.tag{display:inline-block;background:#ffe0ef;color:#a42d70;padding:7px 14px;border-radius:99px;font-size:.85rem;font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(2.4rem,8vw,4.8rem);line-height:1.05;margin:18px 0 10px;color:#a33d87}
+h2{color:#8849b9;margin-top:0}
+p{line-height:1.7;color:#684b70}
+.hero{padding-top:55px}
+.cake{font-size:6rem;filter:drop-shadow(0 8px 8px #d67ab555);animation:bob 2.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+button{border:0;border-radius:999px;padding:14px 24px;font-size:1rem;font-weight:750;color:white;background:linear-gradient(100deg,#ff6fae,#9b65e8);box-shadow:0 8px 20px #bd69b54a;cursor:pointer;margin:8px}
+button:active{transform:scale(.97)}
+.hidden{display:none}
+.message{font-size:1.08rem;background:#fff4fa;border-radius:20px;padding:20px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.tile{background:linear-gradient(145deg,#fff,#fff0f7);border:1px solid #ffe0ef;border-radius:18px;padding:20px 12px;font-size:1.8rem}
+.tile span{display:block;font-size:.95rem;font-weight:650;color:#744e7d;margin-top:8px}
+footer{font-size:.85rem;color:#997c9d;margin-top:28px}
+.confetti{position:fixed;top:-20px;font-size:20px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:.2}}
+.sparkle{color:#e59ac3}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="tag">✨ A LITTLE SURPRISE JUST FOR YOU ✨</div>
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday,<br>Isha!</h1>
+    <p>Today is all about celebrating the wonderful person you are. 💗</p>
+    <button onclick="startSurprise()">Open Your Surprise 🎁</button>
+  </section>
+
+  <section id="surprise" class="card hidden">
+    <div class="tag">MADE WITH FRIENDSHIP 💕</div>
+    <h2>A birthday wish for you</h2>
+    <div class="message">
+      Dear Isha,<br><br>
+      May your day be filled with laughter, lovely surprises, sweet memories
+      and all the little things that make you happy. Keep shining, keep
+      smiling, and never stop being your amazing self! 🌷<br><br>
+      Wishing you a year full of new adventures, success and happiness.
+      <br><strong>Have the best birthday ever! 🎉</strong>
+    </div>
+    <div class="grid">
+      <div class="tile">🌸<span>Stay happy</span></div>
+      <div class="tile">✨<span>Keep shining</span></div>
+      <div class="tile">🦋<span>Dream big</span></div>
+      <div class="tile">🎀<span>Make memories</span></div>
+    </div>
+    <p class="sparkle">A little reminder: you deserve all the good things! 💖</p>
+    <button onclick="celebrate()">Celebrate! 🎊</button>
+  </section>
+  <footer>Created with lots of good wishes for Isha · 💗</footer>
+</main>
+<script>
+function startSurprise(){
+  document.getElementById('surprise').classList.remove('hidden');
+  document.getElementById('surprise').scrollIntoView({behavior:'smooth'});
+  celebrate();
+}
+function celebrate(){
+  const icons=['🎉','💖','✨','🌸','🎈','⭐'];
+  for(let i=0;i<42;i++){
+    const el=document.createElement('div');
+    el.className='confetti';
+    el.textContent=icons[Math.floor(Math.random()*icons.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(2.4+Math.random()*3)+'s';
+    el.style.fontSize=(14+Math.random()*18)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5600);
+  }
+}
+</script>
+</body>
+</html>
